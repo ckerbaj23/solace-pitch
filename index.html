@@ -78,7 +78,7 @@ p{margin:0}
 .slide[data-fx=flip] .rise.in,.slide[data-fx=fold] .rise.in,.slide[data-fx=domino] .rise.in{animation-name:riseX}
 @keyframes riseX{from{opacity:0;transform:perspective(700px) rotateX(-80deg);transform-origin:bottom}to{opacity:1;transform:none}}
 .slide[data-fx=burst] .cube{display:none}
-.flip{cursor:pointer}.flip .back{display:none}.flip.on .front{display:none}.flip.on .back{display:block}
+.flip{cursor:pointer}.blk.flip{display:grid}.flip>.front,.flip>.back{grid-area:1/1}.flip .back{visibility:hidden;align-self:center}.flip.on .front{visibility:hidden}.flip.on .back{visibility:visible}
 .flip .back{font-size:1.05em;line-height:1.45}.flip .back b{display:block;font-size:.8em;color:var(--org);margin-bottom:.5em}
 .flip.blue .back b{color:#fff}
 .hint{position:absolute;right:.9em;top:.7em;font-size:.75em;font-weight:800;color:var(--mute);opacity:.7}
@@ -337,21 +337,21 @@ let bc=null;try{bc=new BroadcastChannel('solace-pitch')}catch(e){}
 const send=m=>{try{bc&&bc.postMessage(m)}catch(e){}};
 const NOTES=[
 "Hi, we're Group 1. In seven minutes we'll walk from Solace's data to one decision: launch an accessories line called Solace Gear.",
-"Solace grew fast on social media, but sales have been flat for 18 months while acquisition costs climb. The CEO asked: move upmarket, move downmarket, lean into one gender, or stay in the middle and fix something else. Our answer is the last one. Press → to reveal it.",
-"We ran RoBERTa on all 1,000 Solace reviews: 591 negative, 387 positive, 22 neutral. The praise is about quality, comfort and fit, so the clothes aren't the problem. LDA with four topics gave the clearest themes, and three complaints explain the negativity: no accessories at 28.3 percent, plain designs at 27.4, and limited sizes at 16.8. Sizing is the smallest but the angriest. An LLM found the same themes on its own. Press → to reveal each one.",
+"Solace grew fast on social media, but sales have been flat for 18 months while acquisition costs climb. The CEO gave us four options. Press → to flip each one: upmarket is out because customers praise value, downmarket squeezes margins, and one gender would drop half of every segment. The last press reveals our answer: stay in the middle and fix the real gap.",
+"We ran RoBERTa on all 1,000 Solace reviews: 591 negative, 387 positive, 22 neutral. The praise is about quality, comfort and fit, so the clothes aren't the problem. LDA with four topics gave the clearest themes, and three complaints explain the negativity: no accessories at 28.3 percent, plain designs at 27.4, and limited sizes at 16.8. Sizing is the smallest but the angriest. Press → to reveal each pain point, and again to flip it and read a real review. An LLM found the same themes on its own.",
 "Step 2. An LLM scored all 1,800 reviews on price and style from 1 to 10, and we averaged by brand. Solace is mid-priced at 5.0 but scores 2.3 on style, the lowest of five brands. The empty spot on the map is affordable and bold: price 2 to 5, style 7 to 9. Gymshark is closest but pricier. So Solace doesn't need a new price, it needs more style, which matches the plain-designs complaint.",
-"Step 3. We clustered 2,500 customers on site visits and orders, and K equals 3 gave clean groups. Two matter for us. Window Shoppers visit 34 times in 90 days but order about once a year, and they're the youngest, around 26. Returning Customers order 19.5 times and spend about 1,340 dollars a year. Every segment is 51 to 54 percent female, so there's no case for one gender.",
-"So we chose Option B: a new product line outside apparel. Each step points here. Step 1: accessories are the top complaint. Step 2: we have the plainest style, and bold prints move us toward the gap. Step 3: Window Shoppers need an easy first purchase. We rejected upmarket because customers praise value, downmarket because margins are tight, and one gender because every segment is split.",
+"Step 3. We clustered 2,500 customers on site visits and orders, and K equals 3 gave clean groups. Two matter for us. Window Shoppers visit 34 times in 90 days but order about once a year, and they're the youngest, around 26. Returning Customers order 19.5 times and spend about 1,340 dollars a year. Press → to flip each row and show our move for that group. Every segment is 51 to 54 percent female, so there's no case for one gender.",
+"So we chose Option B: a new product line outside apparel. Each step points here. Step 1: accessories are the top complaint. Step 2: we have the plainest style, and bold prints move us toward the gap. Step 3: Window Shoppers need an easy first purchase. Flip each card to say how we know. We rejected upmarket because customers praise value, downmarket because margins are tight, and one gender because every segment is split.",
 "This is Solace Gear: gym bag, backpack, tote, bottle, recovery slides, bands and a mat, all in bold prints. The bars show how often reviews asked for each item, bags most of all. It fixes the top complaint and the plain-design complaint at once, and it's aimed at Returning Customers and Window Shoppers.",
 "Our message is simple: Solace listened. We use a rational appeal and a straight-sell style, because the ad just shows the fix for what customers named. TikTok is the platform because it reaches young, active people and gym communities. An LLM wrote the copy: 'You asked for gear. We built it.' with the tagline 'Move. Perform. Belong.'",
 "Here's the 15-second TikTok spot. Press M for sound. It turns the customer's complaint into a promise, shows the gear, and matches each print to the clothes.",
 "Our recommendation: stay in the middle, stay unisex, and launch Solace Gear on TikTok. The most decisive finding was age: the youngest segment visits most and buys least, so we meet them on TikTok. The biggest risk is that gear pulls focus from fixing sizes and prints, so we'd track accessory sales per order and Window Shopper first purchases for 90 days.",
 "Thank you. We're happy to take questions."];
-const AIM=[15,35,60,50,50,50,40,40,25,40,5];
+const AIM=[15,50,70,50,60,60,40,40,25,40,5];
 const allSlides=[...document.querySelectorAll('.slide')];
 const TITLES=allSlides.map(s=>(s.querySelector('h2,h1')||{textContent:''}).textContent.replace(/\s+/g,' ').trim());
 const STEPS=allSlides.map(s=>(s.querySelector('.step')||{textContent:s.getAttribute('aria-label')}).textContent.trim());
-const LIMIT=7*60e3;
+const LIMIT=8*60e3;
 const getT0=()=>{try{return +localStorage.getItem('solace-t0')||0}catch(e){return 0}};
 const setT0=v=>{try{localStorage.setItem('solace-t0',v)}catch(e){}};
 const freshT0=()=>{const t=getT0();if(!t||Date.now()-t>3*3600e3)setT0(Date.now())};
@@ -399,11 +399,13 @@ document.querySelectorAll('.slide').forEach(s=>{let k=0;s.querySelectorAll('.ris
 
 const flips=(el,backs)=>[...el.children].forEach((c,i)=>{if(!backs[i])return;c.classList.add('flip');c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-pressed','false');
  c.innerHTML=`<div class="front">${c.innerHTML}</div><div class="back"><b>${backs[i][0]}</b>${backs[i][1]}</div><span class="hint" aria-hidden="true">↻</span>`});
-const flip=c=>{c._on=!c._on;const want=c._on;const go=()=>{c.classList.toggle('on',want);c.setAttribute('aria-pressed',want)};
+const flip=c=>{c._seen=true;c.getAnimations().forEach(a=>{if(a.playState=='running')a.finish()});c._on=!c._on;const want=c._on;const go=()=>{c.classList.toggle('on',want);c.setAttribute('aria-pressed',want)};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){go();return}
  c.animate([{transform:'perspective(800px) rotateY(0)'},{transform:'perspective(800px) rotateY(90deg)'}],{duration:160,easing:'ease-in'}).onfinish=()=>{go();c.animate([{transform:'perspective(800px) rotateY(-90deg)'},{transform:'perspective(800px) rotateY(8deg)'},{transform:'perspective(800px) rotateY(0)'}],{duration:380,easing:'cubic-bezier(.3,1.5,.5,1)'})}};
 flips($('opts'),[["Rejected","Customers praise value for the price. Going premium puts us head to head with Lululemon and Vuori."],["Rejected","Cutting prices squeezes margins while acquisition costs keep climbing."],["Rejected","Every segment is 51–54% female. Picking one gender would drop half of every group."],["Chosen","28.3% of reviews ask for accessories Solace doesn't make yet. That's the gap to fix."]]);
 flips($('pains'),[["A real review","“It's annoying that there's no gym accessories line at all, no bag, no bottle, no mat, nothing.”"],["A real review","“Everything in my closet from Solace is plain black or navy, frustratingly no prints or patterns at all.”"],["A real review","“Annoyed their size range doesn't go up to 2X or 3X, plus sizes just aren't available right now.”"]]);
+flips($('segs'),[["Our move","TikTok ads that land on the gear page, with an easy first buy like a bottle or bands."],["Our move","Show matching gear at checkout, like the printed duffel that goes with their joggers."],["Not our focus","They already buy steadily. Gear is a bonus for them, not the main target."]]);
+flips($('ev'),[["How we know","Keyword counts on all 1,000 reviews. 98.9% of these reviews are negative, but the reviewers still praise the clothes."],["How we know","An LLM scored 1,800 reviews on price and style. Solace is below even Old Navy Active (2.6) on style."],["How we know","K-means on 2,500 customers. This group is the youngest (26) and spends only about $72 a year."]]);
 document.addEventListener('click',e=>{const c=e.target.closest('.flip');if(c)flip(c)});
 const BEATS=[[0,3,"“You asked for gear. We built it.”"],[3,6,"“Pack it.” The printed backpack"],[6,10,"“Same prints. Same quality.” Each shirt matched to its gear"],[10,13,"“The full gear line”"],[13,15,"“New: Solace Gear.” Shop the gear"]];
 $('beats').innerHTML=BEATS.map(([a,b,t],i)=>`<button class="blk beat pop" style="--i:${i+1}" data-t="${a}"><span class="t">${a}–${b}s</span><span>${t}</span></button>`).join('');
@@ -433,28 +435,28 @@ const fire=(root,all)=>{const q=sel=>[...(root.matches&&root.matches(sel)?[root]
  q('.pop,.rise').forEach(anim);q('[data-count]').forEach(count);q('.f').forEach(f=>f.style.width=f.dataset.w+'%')};
 let back=false;
 const reveal=b=>{b.classList.add('shown');fire(b,true);nudge()};
-const play=s=>{s.querySelectorAll('.bld').forEach(b=>b.classList.toggle('shown',back));fire(s,false);nudge();
+const play=s=>{s.querySelectorAll('.bld').forEach(b=>b.classList.toggle('shown',back));s.querySelectorAll('.flip').forEach(c=>c._seen=back);fire(s,false);nudge();
  s.querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
  if(s.dataset.fx=='burst'&&!reduce){const cols=['#2f6bff','#ff5a1f','#8b5cf6','#2bb673','#f4f5f7'];
   for(let k=0;k<40;k++){const b=document.createElement('i'),z=10+Math.random()*22;
    b.style.cssText=`position:absolute;left:${Math.random()*100}%;top:-40px;width:${z}px;height:${z}px;border-radius:${z/4}px;background:${cols[k%5]};box-shadow:0 ${z/5}px 0 #0006;pointer-events:none`;
    s.style.position='relative';s.style.overflow='hidden';s.appendChild(b);
    b.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${innerHeight+80}px) rotate(${Math.random()*720-360}deg)`}],{duration:1800+Math.random()*1600,delay:Math.random()*900,easing:'cubic-bezier(.4,.1,.6,1)',fill:'forwards'}).onfinish=()=>b.remove()}}};
-const reset=s=>{s.querySelectorAll('video').forEach(v=>{v.pause();v.muted=true});if(s.contains(tv))$('snd').textContent='🔊 Sound on';s.querySelectorAll('.flip').forEach(c=>{c._on=false;c.classList.remove('on');c.setAttribute('aria-pressed','false')});s.querySelectorAll('.pop,.rise').forEach(el=>el.classList.remove('in','done'));
+const reset=s=>{s.querySelectorAll('video').forEach(v=>{v.pause();v.muted=true});if(s.contains(tv))$('snd').textContent='🔊 Sound on';s.querySelectorAll('.flip').forEach(c=>{c._on=false;c._seen=false;c.getAnimations().forEach(a=>a.cancel());c.classList.remove('on');c.setAttribute('aria-pressed','false')});s.querySelectorAll('.pop,.rise').forEach(el=>el.classList.remove('in','done'));
  s.querySelectorAll('[data-count]').forEach(el=>{delete el.dataset.run;el.textContent='0'});s.querySelectorAll('.f').forEach(f=>f.style.width='0')};
 
-const deck=$('deck'),slides=[...document.querySelectorAll('.slide')];let cur=0,goal=null;
+const deck=$('deck'),slides=[...document.querySelectorAll('.slide')];let cur=0,goal=null,moved=0;
 ['keydown','pointerdown'].forEach(t=>addEventListener(t,()=>document.querySelector('.brand').classList.add('gone'),{once:true}));
 const nudge=()=>$('next').classList.toggle('more',!!slides[cur]&&!!pending(slides[cur]));
-const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));back=i<cur;goal=cur=i;deck.scrollTo({left:i*deck.clientWidth,behavior:reduce?'auto':'smooth'})};
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));back=i<cur;goal=cur=i;moved=Date.now();deck.scrollTo({left:i*deck.clientWidth,behavior:reduce?'auto':'smooth'})};
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const i=slides.indexOf(e.target);
  if(e.isIntersecting){if(goal===null||goal===i){cur=i;goal=null}$('ct').textContent=`${i+1} / ${slides.length}`;$('prog').style.width=`${(i+1)/slides.length*100}%`;{const k=e.target.dataset.sec;[...$('rail').children].forEach((r,j)=>{r.classList.toggle('on',k!=null&&j==+k);r.classList.toggle('past',k!=null&&j<+k)})}play(e.target);
    if(goal===null){send({i:cur});try{history.replaceState(null,'','#'+(cur+1))}catch(x){}}}
  else reset(e.target)}),{root:deck,threshold:.6});
 slides.forEach(s=>seen.observe(s));
 
-const pending=sl=>sl.querySelector('.bld:not(.shown)');
-const next=()=>{const el=pending(slides[cur]);if(!el)return go(cur+1);reveal(el)};
+const pending=sl=>{for(const el of sl.querySelectorAll('.bld,.flip')){if(el.classList.contains('bld')&&!el.classList.contains('shown'))return el;if(el.classList.contains('flip')&&!hid(el)&&!el._seen)return el}return null};
+const next=()=>{if(Date.now()-moved<650)return;const el=pending(slides[cur]);if(!el)return go(cur+1);el.classList.contains('bld')&&!el.classList.contains('shown')?reveal(el):(flip(el),nudge())};
 $('next').onclick=next;$('play').onclick=()=>go(slides.findIndex(x=>x.contains(tv)));$('prev').onclick=()=>go(cur-1);
 const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 $('fs').onclick=fs;
