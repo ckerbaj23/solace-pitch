@@ -33,6 +33,7 @@ p{margin:0}
 .blk{background:var(--panel);border-radius:max(14px,1.6vh);padding:max(14px,2.8vh);box-shadow:0 8px 0 var(--edge),0 18px 30px #0006;position:relative}
 .blk.blue{background:var(--blue);box-shadow:0 8px 0 var(--blueD),0 18px 30px #0006}
 .grid{display:grid;gap:max(12px,2.4vh);margin-top:max(16px,4vh)}
+#adk>:last-child{grid-column:1/-1}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .big{font-size:max(34px,min(5.6vw,10vh));font-weight:900;line-height:1;white-space:nowrap}
 .small{color:var(--mute);font-size:.88em}
@@ -252,10 +253,10 @@ p{margin:0}
 
 <section class="slide" data-fx="swing" aria-label="The ad"><div class="in-w">
  <span class="step rise">Step 6 · Promotion</span>
- <h2 class="rise">One message: we listened, and the gear is here</h2>
+ <h2 class="rise">We listened. The gear is here.</h2>
  <div class="grid g2" style="align-items:center">
   <div class="img pop tilt" style="background:#222"><img src="ad.png" alt="AI-generated ad: Solace Athletics New Accessories Now Available, showing the full gear line"></div>
-  <div><div class="grid" style="margin:0" id="adk"></div><button class="playbtn pop" style="--i:5" id="play">▶ Watch the TikTok spot</button></div>
+  <div><div class="grid g2" style="margin:0" id="adk"></div><button class="playbtn pop" style="--i:5" id="play">▶ Watch the TikTok spot</button></div>
  </div>
 </div></section>
 
@@ -324,7 +325,7 @@ $('line').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)r
  $('line').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==c));$('chipinfo').textContent=`${t}: ${n} review mentions of ${w}`;
  c.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-4deg)'},{transform:'scale(1)'}],{duration:350,easing:'cubic-bezier(.3,1.6,.5,1)'})});
 
-$('adk').innerHTML=[["Key message","You told us what was missing. Now Solace has gear for the whole workout."],["Appeal","Rational: it shows the products that fix the gaps customers named."],["Execution","Straight-sell: the full new line, front and center."],["Platform","TikTok: young, active users and niche gym communities."],["LLM ad copy","“You asked for gear. We built it.” Move. Perform. Belong. Bags, bottles, slides, bands and mats in bold Solace prints, made to match the joggers you already love."]]
+$('adk').innerHTML=[["Key message","You told us what was missing. Now Solace has gear for the whole workout."],["Appeal","Rational: it shows the products that fix the gaps customers named."],["Execution","Straight-sell: the full new line, front and center."],["Platform","TikTok: young, active users and niche gym communities."],["LLM ad copy","Headline: “You asked for gear. We built it.” Tagline: “Move. Perform. Belong.”"]]
  .map(([h,p],i)=>blk(`<span class="step">${h}</span>`,p,'',i+1)).join('');
 
 document.querySelectorAll('.slide').forEach(s=>{let k=0;s.querySelectorAll('.rise').forEach(el=>{if(!el.style.getPropertyValue('--i'))el.style.setProperty('--i',k);k++;el.style.animationDelay=`calc(var(--i)*90ms)`})});
