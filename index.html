@@ -26,7 +26,7 @@ h3{font-size:1.25em;font-weight:800}
 p{margin:0}
 .deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding:max(40px,7vh) max(5vw,18px) max(70px,10vh)}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding:max(30px,5.5vh) max(5vw,18px) max(64px,8.5vh)}
 .in-w{width:100%;max-width:min(100%,170vh);margin:auto}
 .step{display:inline-block;font-weight:800;font-size:.85em;color:var(--org);margin-bottom:.7em}
 .lede{color:var(--mute);max-width:64ch;margin-top:.9em;font-size:1.05em}
@@ -95,7 +95,7 @@ p{margin:0}
 @keyframes nudge{50%{transform:translateX(5px);box-shadow:0 5px 0 var(--blueD),0 0 0 6px #2f6bff55}}
 .deck{user-select:none}
 .vid{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:max(20px,4vw)}
-.vphone{height:64vh;aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:8px solid #000;box-shadow:0 12px 0 #000,0 40px 80px #000a;cursor:pointer;position:relative}
+.vphone{height:52vh;aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:8px solid #000;box-shadow:0 12px 0 #000,0 40px 80px #000a;cursor:pointer;position:relative}
 .vphone video{width:100%;height:100%;object-fit:cover;display:block}
 .vphone .tbar{position:absolute;left:0;bottom:0;height:5px;background:var(--org);width:0}
 .beat{display:flex;gap:1em;align-items:center;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit;border:0;transition:transform .25s,background .25s,box-shadow .25s}
@@ -127,6 +127,8 @@ p{margin:0}
 .img{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 0 var(--edge),0 18px 30px #0006;justify-self:center}
 .img img{display:block;max-width:100%;max-height:56vh;width:auto;height:auto}
 .tilt{transition:transform .2s ease-out}
+.slide[aria-label="The ad"] .img img{max-height:47vh}
+.slide[aria-label="The ad"] h2,.slide[aria-label="TikTok spot"] h2{max-width:none}
 .seg{display:flex;align-items:center;gap:14px}
 .dot{width:22px;height:22px;border-radius:7px;flex:none;box-shadow:0 4px 0 #0006}
 .seg .n{margin-left:auto;font-size:1.8em;font-weight:900}
@@ -145,6 +147,29 @@ p{margin:0}
 .brand{position:fixed;left:max(2vw,12px);bottom:max(2vh,12px);font-weight:900;font-size:13px;color:var(--mute);z-index:9;line-height:46px}
 @media(max-width:900px){.hero,.g2{grid-template-columns:minmax(0,1fr)}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{height:52vh}.phone{height:48vh}.slide{justify-content:flex-start}}
 @media(max-width:600px){.g3,.g4{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.8em}.brand{display:none}}
+.ov{position:fixed;inset:0;z-index:20;background:#0b0c10f0;backdrop-filter:blur(8px);display:none;overflow:auto;padding:max(30px,5vh) max(5vw,18px)}
+.ov.open{display:block;animation:rise .35s cubic-bezier(.2,1.3,.4,1)}
+.ov h2{font-size:max(22px,min(2.6vw,4.4vh));max-width:none;margin-bottom:2.4vh}
+.ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ovg button{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer;background:var(--panel);border-radius:14px;padding:16px;box-shadow:0 6px 0 var(--edge);display:grid;gap:6px;align-content:start;transition:transform .15s}
+.ovg button:hover,.ovg button:focus-visible{transform:translateY(-4px);outline:3px solid var(--blue);outline-offset:2px}
+.ovg button.cur{background:var(--blue);box-shadow:0 6px 0 var(--blueD)}
+.ovg span{font-size:.78em;color:var(--org);font-weight:800}.ovg button.cur span{color:#fff}
+.ovg i{font-style:normal;font-weight:800;line-height:1.25}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px 24px;margin-top:4vh;color:var(--mute)}
+kbd{display:inline-block;min-width:2em;text-align:center;font:800 .85em Rubik,sans-serif;color:var(--ink);background:var(--panel);border-radius:6px;padding:2px 7px;box-shadow:0 3px 0 var(--edge);margin-right:8px}
+.timer{position:fixed;top:14px;right:max(2vw,12px);z-index:9;font:900 18px Rubik,sans-serif;background:var(--panel);padding:8px 14px;border-radius:12px;box-shadow:0 5px 0 var(--edge);display:none;font-variant-numeric:tabular-nums}
+.timer.on{display:block}
+.warn{background:var(--org)!important;box-shadow:0 5px 0 var(--orgD)!important;color:#fff}
+.over{background:#d92b2b!important;box-shadow:0 5px 0 #8a1414!important;color:#fff}
+.pv{display:none}
+body.pres .deck,body.pres .ctl,body.pres .brand,body.pres .prog,body.pres .timer{display:none!important}
+body.pres .pv{display:grid;height:100%;grid-template-rows:auto minmax(0,1fr) auto;gap:3vh;padding:4vh 4vw;font-size:max(16px,min(1.5vw,2.8vh))}
+.pv header,.pv footer{display:flex;gap:24px;align-items:center;justify-content:space-between}
+.pv h2{max-width:28ch}
+.pv .clock{font:900 3.2em Rubik,sans-serif;font-variant-numeric:tabular-nums;padding:.1em .4em;border-radius:16px;background:var(--panel);box-shadow:0 6px 0 var(--edge);text-align:center}
+.pv .notes{font-size:1.55em;line-height:1.5;overflow:auto;background:var(--panel);border-radius:18px;padding:3vh 3vw;box-shadow:0 8px 0 var(--edge)}
+.pv .nx{color:var(--mute);font-weight:700}.pv .nx b{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.pop,.rise{opacity:1}.pop.in,.rise.in,.slide .pop.in,.slide .rise.in{animation:none!important}.cube{animation:none}.bar .f{transition:none}.deck{scroll-behavior:auto}}
 </style>
 </head>
@@ -242,7 +267,7 @@ p{margin:0}
  <span class="step rise">Step 5 · Product concept</span>
  <h2 class="rise">Solace Gear: everything for the gym, in one place</h2>
  <div class="grid g2" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center">
-  <div class="img pop tilt"><img src="gear.png" alt="AI-generated Solace Gear line: duffel bag, backpack, tote, two water bottles, recovery slides and resistance bands in bold prints"></div>
+  <div class="img pop tilt"><img src="gear.jpg" alt="AI-generated Solace Gear line: duffel bag, backpack, tote, two water bottles, recovery slides and resistance bands in bold prints"></div>
   <div class="grid" style="margin:0">
    <div class="blk pop" style="--i:1"><h3>The line</h3><div class="chips" id="line"></div><p class="chipinfo" id="chipinfo" aria-live="polite">Tap an item to see how many reviews asked for it.</p></div>
    <div class="blk pop" style="--i:2"><h3>Pain points it solves</h3><p class="small" style="margin-top:6px">No accessories (28.3%). The bold prints also answer plain designs (27.4%).</p></div>
@@ -255,7 +280,7 @@ p{margin:0}
  <span class="step rise">Step 6 · Promotion</span>
  <h2 class="rise">We listened. The gear is here.</h2>
  <div class="grid g2" style="align-items:center">
-  <div class="img pop tilt" style="background:#222"><img src="ad.png" alt="AI-generated ad: Solace Athletics New Accessories Now Available, showing the full gear line"></div>
+  <div class="img pop tilt" style="background:#222"><img src="ad.jpg" alt="AI-generated ad: Solace Athletics New Accessories Now Available, showing the full gear line"></div>
   <div><div class="grid g2" style="margin:0" id="adk"></div><button class="playbtn pop" style="--i:5" id="play">▶ Watch the TikTok spot</button></div>
  </div>
 </div></section>
@@ -287,12 +312,74 @@ p{margin:0}
 </div></section>
 
 </main>
-<span class="brand">→ next step · ← back · ↑ unflip · F full screen</span>
-<div class="ctl"><button id="fs" aria-label="Full screen" title="Full screen (F)">⛶</button><button id="prev" aria-label="Previous slide">←</button><span class="ct" id="ct" aria-live="polite">1 / 13</span><button id="next" class="go" aria-label="Next slide">→</button></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="All slides and shortcuts">
+ <h2>Jump to a slide</h2>
+ <div class="ovg" id="ovg"></div>
+ <div class="keys">
+  <p><kbd>→</kbd><kbd>Space</kbd>next step or slide</p>
+  <p><kbd>←</kbd>previous slide</p>
+  <p><kbd>↓</kbd><kbd>↑</kbd>flip / unflip cards</p>
+  <p><kbd>1</kbd>–<kbd>9</kbd>flip a card (video: jump to a beat)</p>
+  <p><kbd>G</kbd>this menu</p>
+  <p><kbd>S</kbd>speaker notes window</p>
+  <p><kbd>T</kbd>show timer · <kbd>Shift</kbd>+<kbd>T</kbd>restart it</p>
+  <p><kbd>F</kbd>full screen</p>
+  <p><kbd>M</kbd>sound · <kbd>K</kbd>pause (video slide)</p>
+  <p><kbd>Home</kbd><kbd>End</kbd>first / last slide</p>
+ </div>
+ <p class="small" style="margin-top:3vh">Press <kbd>G</kbd> or <kbd>Esc</kbd> to close</p>
+</div>
+<div class="timer" id="timer" title="Time since you started (15 minute limit)">0:00</div>
+<div class="pv" id="pv">
+ <header><div><span class="step" id="pvStep">Slide 1</span><h2 id="pvTitle"></h2></div><div style="display:grid;gap:12px;justify-items:end"><div class="clock" id="pvClock">0:00</div><button class="playbtn ghost" id="pvReset" style="margin:0">↺ Restart timer</button></div></header>
+ <div class="notes" id="pvNotes" aria-live="polite"></div>
+ <footer><p class="nx" id="pvNext"></p><div class="vbtns" style="margin:0"><button class="playbtn ghost" id="pvPrev" style="margin:0">← Back</button><button class="playbtn" id="pvGo" style="margin:0">Next →</button></div></footer>
+</div>
+<span class="brand">→ next · ← back · G all slides · S speaker notes · T timer · ? help</span>
+<div class="ctl"><button id="fs" aria-label="Full screen" title="Full screen (F)">⛶</button><button id="prev" aria-label="Previous slide">←</button><span class="ct" id="ct" aria-live="polite">1 / 14</span><button id="next" class="go" aria-label="Next slide">→</button></div>
 
 <script>
-{
+main:{
 const $=id=>document.getElementById(id);
+const PRES=new URLSearchParams(location.search).has('presenter');
+let bc=null;try{bc=new BroadcastChannel('solace-pitch')}catch(e){}
+const send=m=>{try{bc&&bc.postMessage(m)}catch(e){}};
+const NOTES=[
+"Introduce the group and the company. Solace Athletics is a direct-to-consumer athleisure brand. Today we walk from the data to one decision: launch an accessories line called Solace Gear.",
+"After four years of fast growth on social media, growth has been flat for 18 months and customer acquisition costs are rising. The CEO gave us four options. Our answer is the fourth one: stay in the middle and stay unisex, and fix the gap customers keep naming.",
+"We ran RoBERTa sentiment analysis on all 1,000 Solace reviews. 591 are negative, 387 positive and only 22 neutral. Every complaint is 1 to 3 stars and every praise review is 4 or 5 stars. The praise is about quality, comfort and fit, so the product itself is not the problem.",
+"We tried 3, 4 and 5 topics in LDA. Four topics gave the clearest split: limited sizes, plain designs with missing accessories, quality and value, and function and service. Then we counted how many reviews mention each theme. The biggest one is missing accessories at 28 percent, then plain designs at 27 percent, then limited sizes at 17 percent. Sizing is the smallest theme but has the lowest rating. When we gave the reviews to an LLM, it found the same four themes.",
+"Missing accessories is the biggest complaint, but it is also the mildest one. Many of these reviewers still call themselves fans. They trust the apparel and want to buy more from Solace. Gym bags, backpacks and totes come up most often, then water bottles, recovery slides, yoga mats and resistance bands. So this is a chance to expand the line, not a sign that customers are unhappy.",
+"We had an LLM score all 1,800 reviews on price and on style, from 1 to 10, then averaged by brand. Solace sits in the middle on price at 5.0 but scores 2.3 on style, the lowest of all five brands, even below Old Navy. The empty space is affordable plus bold style, price around 2 to 5 and style 7 to 9. Gymshark is the closest brand but costs more. Solace doesn't need to change price, it needs to move up on style. That matches the plain-designs pain point from Step 1.",
+"We clustered 2,500 customers using website visits in the last 90 days and orders in the last 12 months. Those two variables separate interest from purchasing. K equals 3 gave three clear groups. Returning Customers are the best customers, View to Buy is the large middle group, and Window Shoppers visit the site a lot but almost never buy.",
+"Two segments matter most for this plan. Window Shoppers visit the site 34 times in 90 days but order about once. They are interested but not buying, and they are the youngest group, about 26. A cheaper accessory is an easy first purchase for them. Returning Customers already spend about 1,340 dollars a year, so gear adds to their basket. On the CEO's gender question, every segment is 51 to 54 percent female, so the data gives no reason to lean into one gender.",
+"We chose Option B, a new product line outside of apparel. Step 1 says it is the most common complaint. Step 2 says Solace has the plainest style of five brands, and bold-print gear moves us toward the empty gap. Step 3 says we have a large group of engaged visitors who aren't buying yet. Moving upmarket would go against the main praise, which is good value. Moving downmarket would cut margins further while acquisition costs are rising. Leaning into one gender ignores a customer base that is evenly split.",
+"This is Solace Gear: a gym bag, backpack, tote, water bottle, recovery slides, resistance bands and an exercise mat. They come in the same bold prints customers asked for, so the line also answers the plain-design complaint. Click a chip to show how many reviews asked for each item. The target is our Returning Customers and Window Shoppers, who already visit our site regularly.",
+"Our key message is that Solace listens: the products customers asked for now exist. We chose a rational appeal because the ad answers specific complaints. The execution style is straight-sell: we just show the new products. The platform is TikTok, because it reaches young, active people and niche gym communities. We had an LLM write the copy: the headline is 'You asked for gear. We built it.' and the tagline is 'Move. Perform. Belong.'",
+"Play the 15-second spot (press M for sound). It opens with the customer's own complaint turned into a promise, shows the backpack, then matches each shirt print to a gear item to show the gear matches the clothes. It ends on the full line and a shop button. Press 1 to 5 to jump to a beat.",
+"Here is our one-sentence answer for the CEO. The deciding finding for us was customer age: the youngest, most engaged visitors are the ones not buying yet, and that pointed us to TikTok. The biggest risk is that the gear line takes money and attention away from fixing sizes and prints. We would watch accessory sales per order and the purchase rate of Window Shoppers in the first 90 days.",
+"Thank the audience and take questions."];
+const allSlides=[...document.querySelectorAll('.slide')];
+const TITLES=allSlides.map(s=>(s.querySelector('h2,h1')||{textContent:''}).textContent.replace(/\s+/g,' ').trim());
+const STEPS=allSlides.map(s=>(s.querySelector('.step')||{textContent:s.getAttribute('aria-label')}).textContent.trim());
+const LIMIT=15*60e3;
+const getT0=()=>{try{return +localStorage.getItem('solace-t0')||0}catch(e){return 0}};
+const setT0=v=>{try{localStorage.setItem('solace-t0',v)}catch(e){}};
+const freshT0=()=>{const t=getT0();if(!t||Date.now()-t>3*3600e3)setT0(Date.now())};
+const clock=el=>{const t=getT0(),ms=t?Date.now()-t:0,s=Math.floor(ms/1000);el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;el.classList.toggle('warn',ms>=LIMIT-2*60e3&&ms<LIMIT);el.classList.toggle('over',ms>=LIMIT)};
+if(PRES){
+ document.body.classList.add('pres');document.title='Speaker notes · Solace Gear Pitch';$('deck').remove();
+ let at=0;const show=n=>{at=n;$('pvStep').textContent=`Slide ${n+1} / ${TITLES.length} · ${STEPS[n]}`;$('pvTitle').textContent=TITLES[n];$('pvNotes').textContent=NOTES[n]||'';$('pvNext').innerHTML=n+1<TITLES.length?`Next: <b></b>`:'Last slide';if(n+1<TITLES.length)$('pvNext').querySelector('b').textContent=TITLES[n+1]};
+ show(Math.max(0,Math.min(TITLES.length-1,(parseInt(location.hash.slice(1))||1)-1)));
+ if(bc)bc.onmessage=e=>{if(e.data&&typeof e.data.i=='number')show(e.data.i)};
+ send({cmd:'hello'});freshT0();clock($('pvClock'));setInterval(()=>clock($('pvClock')),500);
+ $('pvPrev').onclick=()=>send({cmd:'prev'});$('pvGo').onclick=()=>send({cmd:'next'});$('pvReset').onclick=()=>{setT0(Date.now());clock($('pvClock'))};
+ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&(e.key=='Enter'||e.key==' '))return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();send({cmd:'next'})}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();send({cmd:'prev'})}});
+ if(!bc)$('pvNotes').textContent='This browser cannot link the two windows. Use the notes below each slide title instead.';
+ break main;
+}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const blk=(h,p,cls='',i=0)=>`<div class="blk pop press ${cls}" style="--i:${i}">${h}${p?`<p class="small" style="margin-top:6px">${p}</p>`:''}</div>`;
 
@@ -383,7 +470,8 @@ const deck=$('deck'),slides=[...document.querySelectorAll('.slide')];let cur=0,g
 const nudge=()=>$('next').classList.toggle('more',!!slides[cur]&&!!pending(slides[cur]));
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));back=i<cur;goal=cur=i;deck.scrollTo({left:i*deck.clientWidth,behavior:reduce?'auto':'smooth'})};
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const i=slides.indexOf(e.target);
- if(e.isIntersecting){if(goal===null||goal===i){cur=i;goal=null}$('ct').textContent=`${i+1} / ${slides.length}`;$('prog').style.width=`${(i+1)/slides.length*100}%`;play(e.target)}
+ if(e.isIntersecting){if(goal===null||goal===i){cur=i;goal=null}$('ct').textContent=`${i+1} / ${slides.length}`;$('prog').style.width=`${(i+1)/slides.length*100}%`;play(e.target);
+   if(goal===null){send({i:cur});try{history.replaceState(null,'','#'+(cur+1))}catch(x){}}}
  else reset(e.target)}),{root:deck,threshold:.6});
 slides.forEach(s=>seen.observe(s));
 
@@ -392,9 +480,14 @@ const next=()=>{const el=pending(slides[cur]);if(!el)return go(cur+1);el.classLi
 $('next').onclick=next;$('play').onclick=()=>go(slides.findIndex(x=>x.contains(tv)));$('prev').onclick=()=>go(cur-1);
 const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 $('fs').onclick=fs;
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
- const fc=e.target.closest&&e.target.closest('.flip');if(fc&&(e.key=='Enter'||e.key==' ')){e.preventDefault();flip(fc);return}
- if(e.target.closest('button')&&(e.key=='Enter'||e.key==' '))return;
+document.addEventListener('keydown',e=>{const tg=e.target&&e.target.closest?e.target:document.body;if(tg.closest('input,textarea'))return;
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(ov.classList.contains('open')){if(['Escape','g','G','o','O','?'].includes(e.key)){e.preventDefault();closeOv()}return}
+ if(e.key=='g'||e.key=='G'||e.key=='o'||e.key=='O'||e.key=='?'){e.preventDefault();openOv();return}
+ if(e.key=='s'||e.key=='S'){e.preventDefault();speaker();return}
+ if(e.key=='t'||e.key=='T'){e.preventDefault();toggleTimer(e.shiftKey);return}
+ const fc=tg.closest('.flip');if(fc&&(e.key=='Enter'||e.key==' ')){e.preventDefault();flip(fc);return}
+ if(tg.closest('button')&&(e.key=='Enter'||e.key==' '))return;
  const sl=slides[cur],vis=[...sl.querySelectorAll('.flip')].filter(c=>!hid(c));
  if(sl.contains(tv)){const n=+e.key;if(n>=1&&n<=BEATS.length){tv.currentTime=BEATS[n-1][0];tv.play().catch(()=>{});return}
   if(e.key=='m'||e.key=='M'){$('snd').click();return}if(e.key=='k'||e.key=='K'||e.key=='p'||e.key=='P'){pp();return}if(e.key=='r'||e.key=='R'){$('rw').click();return}}
@@ -406,6 +499,18 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))re
  else if(e.key=='Home'){e.preventDefault();go(0)}else if(e.key=='End'){e.preventDefault();go(slides.length-1)}
  else if(e.key=='f'||e.key=='F')fs()});
 addEventListener('resize',()=>deck.scrollTo({left:cur*deck.clientWidth}));
+{const h=parseInt(location.hash.slice(1));if(h>1&&h<=slides.length){cur=h-1;deck.scrollTo({left:cur*deck.clientWidth})}}
+addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1));if(h>=1&&h<=slides.length&&h-1!=cur)go(h-1)});
+if(bc)bc.onmessage=e=>{const m=e.data||{};if(m.cmd=='next')next();else if(m.cmd=='prev')go(cur-1);else if(m.cmd=='hello')send({i:cur})};
+const ov=$('ov');
+$('ovg').innerHTML=TITLES.map((t,i)=>`<button data-i="${i}"><span>${i+1} · ${esc(STEPS[i])}</span><i>${esc(t)}</i></button>`).join('');
+const openOv=()=>{ov.classList.add('open');[...$('ovg').children].forEach((b,i)=>b.classList.toggle('cur',i==cur));$('ovg').children[cur].focus()};
+const closeOv=()=>{ov.classList.remove('open');deck.focus()};
+$('ovg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;closeOv();go(+b.dataset.i)});
+ov.addEventListener('click',e=>{if(e.target==ov)closeOv()});
+const tm=$('timer');setInterval(()=>{if(tm.classList.contains('on'))clock(tm)},500);
+const toggleTimer=reset=>{if(reset){setT0(Date.now());tm.classList.add('on')}else{tm.classList.toggle('on');if(tm.classList.contains('on'))freshT0()}clock(tm)};
+const speaker=()=>{const w=window.open(location.pathname+'?presenter#'+(cur+1),'solace-notes','width=1100,height=720');if(w)w.focus()};
 
 if(!reduce&&matchMedia('(hover:hover)').matches){
  document.querySelectorAll('.tilt').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*12}deg) rotateX(${-y*12}deg) scale(1.02)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
