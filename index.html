@@ -170,6 +170,24 @@ body.pres .pv{display:grid;height:100%;grid-template-rows:auto minmax(0,1fr) aut
 .pv .clock{font:900 3.2em Rubik,sans-serif;font-variant-numeric:tabular-nums;padding:.1em .4em;border-radius:16px;background:var(--panel);box-shadow:0 6px 0 var(--edge);text-align:center}
 .pv .notes{font-size:1.55em;line-height:1.5;overflow:auto;background:var(--panel);border-radius:18px;padding:3vh 3vw;box-shadow:0 8px 0 var(--edge)}
 .pv .nx{color:var(--mute);font-weight:700}.pv .nx b{color:var(--ink)}
+h2 em{font-style:normal;color:var(--blue)}h2 em.o{color:var(--org)}h2 em.g{color:var(--grn)}
+.wide{max-width:26ch}
+.prog{display:none}
+.rail{position:fixed;top:0;left:0;right:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:10px max(5vw,18px) 0;z-index:9;pointer-events:none}
+.rail span{border-top:4px solid #ffffff1c;padding-top:5px;font:800 11px Rubik,sans-serif;color:#ffffff50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s,border-color .3s}
+.rail .past{border-color:#2f6bff80;color:#ffffff80}.rail .on{border-color:var(--org);color:var(--ink)}
+body.pres .rail{display:none!important}
+.prow{padding-block:max(12px,2.2vh)}.prow .front{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:max(12px,1.6vw);align-items:center;padding-right:1.4em}
+.prow .big{font-size:max(26px,min(3.2vw,5.8vh))}
+.prow .rate{font-weight:900;color:var(--org);font-size:1.15em;white-space:nowrap}
+.mid{font-size:max(20px,min(2vw,3.6vh));font-weight:900;line-height:1.1;margin:.15em 0 .3em}
+.tag{display:inline-block;margin-left:10px;font-size:.6em;font-weight:900;background:#fff;color:#111;border-radius:6px;padding:2px 7px;vertical-align:middle;letter-spacing:.04em}
+.blk.focus{outline:3px solid #ffffff2a;outline-offset:-3px}
+.blk.dim{filter:saturate(.35) brightness(.7)}
+#segs .blk{padding-block:max(10px,1.7vh)}
+.nots{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:center;padding-block:max(12px,2vh)}
+.brand{transition:opacity .6s}.brand.gone{opacity:0}
+@media(max-width:900px){.rail span{font-size:0;padding-top:0}}
 @media(prefers-reduced-motion:reduce){.pop,.rise{opacity:1}.pop.in,.rise.in,.slide .pop.in,.slide .rise.in{animation:none!important}.cube{animation:none}.bar .f{transition:none}.deck{scroll-behavior:auto}}
 </style>
 </head>
@@ -193,101 +211,73 @@ body.pres .pv{display:grid;height:100%;grid-template-rows:auto minmax(0,1fr) aut
  </div>
 </div></section>
 
-<section class="slide" data-fx="drop" aria-label="The problem"><div class="in-w">
- <span class="step rise">The problem</span>
- <h2 class="rise">Growth has stalled. Which way should Solace move?</h2>
- <p class="lede rise">Four years of fast social-media growth, then 18 months of flat sales. Customer acquisition costs are climbing and margins are tightening. The CEO gave us four options.</p>
+<section class="slide" data-fx="drop" data-sec="0" aria-label="The problem"><div class="in-w">
+ <span class="step rise">The CEO's question</span>
+ <h2 class="rise">Growth has stalled. <em>Which way</em> should Solace move?</h2>
+ <p class="lede rise">Flat sales for 18 months. Acquisition costs up. Margins down.</p>
  <div class="grid g4" id="opts"></div>
 </div></section>
 
-<section class="slide" data-fx="slide" aria-label="Sentiment"><div class="in-w">
- <span class="step rise">Step 1 · Pain points</span>
- <h2 class="rise">59% of reviews are negative, but customers like the clothes</h2>
- <div class="grid g2">
-  <div class="blk pop"><h3 style="margin-bottom:2vh">Review sentiment (RoBERTa, n = 1,000)</h3><div class="bars" id="sent"></div></div>
-  <div class="grid" style="margin:0">
-   <div class="blk pop" style="--i:1"><span class="big" data-count="59" data-suf="%" style="color:var(--org)">0</span><p style="font-weight:800;margin-top:8px">of reviews are negative</p><p class="small">591 of 1,000. Every complaint is rated 1 to 3 stars.</p></div>
-   <div class="blk pop" style="--i:2"><span class="big" data-count="4.06" data-dec="2" data-suf="★" style="color:var(--blue)">0</span><p style="font-weight:800;margin-top:8px">average for praise reviews</p><p class="small">Quality, comfort, fit and value: 29.5% of reviews</p></div>
-  </div>
+<section class="slide" data-fx="slide" data-sec="1" aria-label="Pain points"><div class="in-w">
+ <span class="step rise">Step 1 · 1,000 Solace reviews</span>
+ <h2 class="rise wide"><em class="o">59%</em> of reviews are negative, and three complaints explain them</h2>
+ <div class="grid g2" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start">
+  <div class="blk pop"><h3 style="margin-bottom:2vh">Sentiment (RoBERTa)</h3><div class="bars" id="sent"></div><p class="small" style="margin-top:2.4vh">The praise is about quality, comfort and fit: <b style="color:var(--ink)">4.06★</b> average.</p></div>
+  <div class="grid" style="margin:0" id="pains"></div>
+ </div>
+ <p class="small rise" style="margin-top:2.4vh">Topics from LDA with 4 topics (we tried 3, 4 and 5). An LLM given the reviews found the same themes.</p>
+</div></section>
+
+<section class="slide" data-fx="spin" data-sec="2" aria-label="Positioning"><div class="in-w">
+ <span class="step rise">Step 2 · Perceptual map of 1,800 reviews</span>
+ <h2 class="rise wide">Solace charges mid-market prices for the <em>plainest style</em> of five brands</h2>
+ <div class="grid g2" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center">
+  <div class="img pop tilt" style="background:#fff"><img src="map.png" alt="Perceptual map of five athleisure brands by price and style. Solace at 5.0, 2.3. The affordable, bold-style corner is empty."></div>
+  <div class="grid" style="margin:0" id="pos"></div>
  </div>
 </div></section>
 
-<section class="slide" data-fx="flip" aria-label="Pain points"><div class="in-w">
- <span class="step rise">Step 1 · Final topics</span>
- <h2 class="rise">Three pain points drive almost all of the negativity</h2>
- <div class="grid g3" id="pains"></div>
- <p class="small rise" style="margin-top:3vh">LDA with 4 topics gave the clearest themes (we tried 3, 4 and 5). Shares come from keyword matching on all 1,000 reviews. An LLM given the reviews on its own found the same four themes.</p>
-</div></section>
-
-<section class="slide" data-fx="zoom" aria-label="Opportunity"><div class="in-w">
- <span class="step rise">Step 1 · The opportunity</span>
- <h2 class="rise">Customers are already asking for Solace gear</h2>
- <div class="grid g2">
-  <div class="blk pop"><h3 style="margin-bottom:2vh">Accessories named in reviews</h3><div class="bars" id="acc"></div><p class="small" style="margin-top:2vh">Mention counts from our LLM review analysis (Step 1g).</p></div>
-  <div class="grid" style="margin:0">
-   <div class="blk pop" style="--i:1"><p class="quote">“Frustrating that a Solace yoga mat or gym bag doesn’t exist, even though the apparel quality is solid.”</p><p class="small" style="margin-top:10px">Solace customer review</p></div>
-   <div class="blk blue pop" style="--i:2"><h3>They trust the apparel. They want more of it, not less.</h3></div>
-  </div>
- </div>
-</div></section>
-
-<section class="slide" data-fx="spin" aria-label="Positioning"><div class="in-w">
- <span class="step rise">Step 2 · Positioning</span>
- <h2 class="rise">Mid-market price, plainest style</h2>
- <div class="grid g2" style="align-items:start">
-  <div class="img pop tilt" style="background:#fff"><img src="map.png" alt="Perceptual map of five athleisure brands by price and style; Solace at 5.0, 2.3; empty gap at affordable and bold style"></div>
-  <div class="grid g2" style="margin:0" id="pos"></div>
- </div>
-</div></section>
-
-<section class="slide" data-fx="stack" aria-label="Segments"><div class="in-w">
+<section class="slide" data-fx="stack" data-sec="3" aria-label="Segments"><div class="in-w">
  <span class="step rise">Step 3 · K-means on 2,500 customers</span>
- <h2 class="rise">Three segments, split by browsing vs. buying</h2>
+ <h2 class="rise wide">Two segments matter: <em>Window Shoppers</em> and <em class="g">Returning Customers</em></h2>
  <div class="grid g2" style="align-items:center">
   <div class="img pop tilt"><img src="segments.png" alt="Scatter plot of customers by website visits and orders, colored by three k-means clusters"></div>
-  <div class="grid" style="margin:0" id="segs"></div>
+  <div class="grid" style="margin:0"><div class="grid" style="margin:0" id="segs"></div>
+   <div class="blk pop" style="--i:4;border-left:6px solid var(--pur)"><b style="color:var(--pur)">Gender:</b> 51–54% female in every segment, so we stay unisex.</div></div>
  </div>
 </div></section>
 
-<section class="slide" data-fx="jelly" aria-label="Who we go after"><div class="in-w">
- <span class="step rise">Step 3 · Who we go after</span>
- <h2 class="rise">Two segments to focus on, and no reason to pick one gender</h2>
- <div class="grid g3" id="focus"></div>
-</div></section>
-
-<section class="slide" data-fx="domino" aria-label="Direction"><div class="in-w">
+<section class="slide" data-fx="domino" data-sec="4" aria-label="Direction"><div class="in-w">
  <span class="step rise">Step 4 · Strategic direction</span>
- <h2 class="rise">Launch Solace Gear, a new accessories line</h2>
- <div class="blk blue pop" style="margin-top:3vh"><h3>Option B: a new product line outside apparel. Bags, bottles, slides, bands and mats in bold Solace prints, sold to customers we already have.</h3></div>
- <div class="grid g3" id="ev" style="margin-top:2.6vh"></div>
- <div class="grid g3" id="alt" style="margin-top:2.6vh"></div>
+ <h2 class="rise wide">Option B: launch <em>Solace Gear</em>, a new accessories line</h2>
+ <div class="grid g3" id="ev"></div>
+ <div class="blk pop nots" id="alt" style="--i:4;margin-top:max(12px,2.4vh)"><b style="color:var(--org)">Why not the others?</b><span><b>Upmarket:</b> customers praise value</span><span><b>Downmarket:</b> squeezes margins</span><span><b>One gender:</b> every segment is ~50/50</span></div>
 </div></section>
 
-<section class="slide" data-fx="fold" aria-label="Product"><div class="in-w">
+<section class="slide" data-fx="fold" data-sec="5" aria-label="Product"><div class="in-w">
  <span class="step rise">Step 5 · Product concept</span>
- <h2 class="rise">Solace Gear: everything for the gym, in one place</h2>
- <div class="grid g2" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center">
-  <div class="img pop tilt"><img src="gear.jpg" alt="AI-generated Solace Gear line: duffel bag, backpack, tote, two water bottles, recovery slides and resistance bands in bold prints"></div>
+ <h2 class="rise wide">Solace Gear: the gym gear customers asked for, in <em>bold prints</em></h2>
+ <div class="grid g2" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center">
+  <div class="img pop tilt"><img src="gear.jpg" alt="AI-generated Solace Gear line: duffel bag, backpack, tote, water bottles, recovery slides and resistance bands in bold prints"></div>
   <div class="grid" style="margin:0">
-   <div class="blk pop" style="--i:1"><h3>The line</h3><div class="chips" id="line"></div><p class="chipinfo" id="chipinfo" aria-live="polite">Tap an item to see how many reviews asked for it.</p></div>
-   <div class="blk pop" style="--i:2"><h3>Pain points it solves</h3><p class="small" style="margin-top:6px">No accessories (28.3%). The bold prints also answer plain designs (27.4%).</p></div>
-   <div class="blk pop" style="--i:3"><h3>Who it's for</h3><p class="small" style="margin-top:6px">Active, social-media customers who visit the site often: Window Shoppers and Returning Customers.</p></div>
+   <div class="blk pop" style="--i:1"><h3 style="margin-bottom:1.6vh">Asked for in reviews</h3><div class="bars" id="acc"></div></div>
+   <div class="blk pop" style="--i:2"><p><b style="color:var(--org)">Solves</b> no accessories (28.3%) and plain designs (27.4%)</p><p style="margin-top:8px"><b style="color:var(--blue)">For</b> Returning Customers and Window Shoppers</p></div>
   </div>
  </div>
 </div></section>
 
-<section class="slide" data-fx="swing" aria-label="The ad"><div class="in-w">
+<section class="slide" data-fx="swing" data-sec="6" aria-label="The ad"><div class="in-w">
  <span class="step rise">Step 6 · Promotion</span>
- <h2 class="rise">We listened. The gear is here.</h2>
+ <h2 class="rise" style="max-width:none">We listened. <em>The gear is here.</em></h2>
  <div class="grid g2" style="align-items:center">
   <div class="img pop tilt" style="background:#222"><img src="ad.jpg" alt="AI-generated ad: Solace Athletics New Accessories Now Available, showing the full gear line"></div>
-  <div><div class="grid g2" style="margin:0" id="adk"></div><button class="playbtn pop" style="--i:5" id="play">▶ Watch the TikTok spot</button></div>
+  <div><div class="grid g2" style="margin:0" id="adk"></div><button class="playbtn pop" style="--i:6" id="play">▶ Watch the 15-second TikTok spot</button></div>
  </div>
 </div></section>
 
-<section class="slide" data-fx="stack" aria-label="TikTok spot"><div class="in-w">
+<section class="slide" data-fx="stack" data-sec="6" aria-label="TikTok spot"><div class="in-w">
  <span class="step rise">Step 6 · TikTok spot (15 sec)</span>
- <h2 class="rise">“You asked for gear. We built it.”</h2>
+ <h2 class="rise" style="max-width:none">“You asked for gear. We built it.”</h2>
  <div class="grid vid">
   <div class="vphone pop" id="vph" title="Click to pause or play"><video id="tv" src="spot.mp4" poster="poster.jpg" muted loop playsinline aria-label="15 second Solace Gear TikTok ad"></video><span class="tbar" id="tbar"></span></div>
   <div><div class="grid" style="margin:0" id="beats"></div>
@@ -295,30 +285,31 @@ body.pres .pv{display:grid;height:100%;grid-template-rows:auto minmax(0,1fr) aut
  </div>
 </div></section>
 
-<section class="slide" data-fx="slam" aria-label="Recommendation"><div class="in-w">
+<section class="slide" data-fx="slam" data-sec="7" aria-label="Recommendation"><div class="in-w">
  <span class="step rise">Step 7 · Our recommendation</span>
- <h2 class="rise">Stay in the middle. Stay unisex. Launch Solace Gear.</h2>
- <div class="blk blue pop" style="margin-top:3vh"><h3 style="font-size:max(19px,min(2.4vw,4.2vh));line-height:1.25">Solace should keep its mid-price, unisex position and launch Solace Gear, a line of bold-print bags, bottles, slides, bands and mats, promoted on TikTok to turn high-traffic Window Shoppers into buyers.</h3></div>
- <div class="grid g2">
-  <div class="blk pop" style="--i:1"><span class="step">Most decisive finding</span><p style="font-size:1.1em">Customer age. The youngest segment (average 26) visits the most and buys the least, so we reach them where they are: TikTok.</p></div>
-  <div class="blk pop" style="--i:2"><span class="step">Biggest risk · what we'd watch</span><p style="font-size:1.1em">Gear could pull money and focus away from fixing sizes and prints. We'd watch accessory sales per order and Window Shopper purchases in the first 90 days.</p></div>
+ <h2 class="rise wide">Stay in the middle. Stay unisex. <em>Launch Solace Gear.</em></h2>
+ <div class="blk blue pop" style="margin-top:3vh"><h3 style="font-size:max(19px,min(2.1vw,3.9vh));line-height:1.3">Bold-print bags, bottles, slides, bands and mats, sold on TikTok to turn Window Shoppers into buyers and add to every Returning Customer order.</h3></div>
+ <div class="grid g2" id="rec">
+  <div class="blk pop" style="--i:1"><span class="step">Most decisive finding</span><p class="mid">Customer age</p><p class="small">The youngest segment (26) visits most and buys least, so we meet them on TikTok.</p></div>
+  <div class="blk pop" style="--i:2"><span class="step">Biggest risk · what we'd watch</span><p class="mid">Losing focus</p><p class="small">Gear could pull money from fixing sizes and prints. We'd track accessory sales per order and Window Shopper first purchases for 90 days.</p></div>
  </div>
 </div></section>
 
-<section class="slide center" data-fx="burst" aria-label="Thank you"><div class="in-w" style="display:grid;justify-items:center;gap:3vh">
+<section class="slide center" data-fx="burst" data-sec="8" aria-label="Thank you"><div class="in-w" style="display:grid;justify-items:center;gap:3vh">
  <div class="logo pop"><i>S</i>Move · Perform · Belong</div>
  <h1 class="pop" style="--i:1;font-size:max(56px,min(10vw,18vh))">Thank you</h1>
  <p class="lede pop" style="--i:2;font-size:1.4em">Questions?</p>
 </div></section>
 
 </main>
+<nav class="rail" id="rail" aria-hidden="true"><span>The question</span><span>1 · Reviews</span><span>2 · Positioning</span><span>3 · Segments</span><span>4 · Direction</span><span>5 · Product</span><span>6 · Promotion</span><span>7 · Recommendation</span></nav>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="All slides and shortcuts">
  <h2>Jump to a slide</h2>
  <div class="ovg" id="ovg"></div>
  <div class="keys">
   <p><kbd>→</kbd><kbd>Space</kbd>next step or slide</p>
   <p><kbd>←</kbd>previous slide</p>
-  <p><kbd>↓</kbd><kbd>↑</kbd>flip / unflip cards</p>
+  <p><kbd>↓</kbd><kbd>↑</kbd>flip / unflip cards (optional)</p>
   <p><kbd>1</kbd>–<kbd>9</kbd>flip a card (video: jump to a beat)</p>
   <p><kbd>G</kbd>this menu</p>
   <p><kbd>S</kbd>speaker notes window</p>
@@ -345,31 +336,29 @@ const PRES=new URLSearchParams(location.search).has('presenter');
 let bc=null;try{bc=new BroadcastChannel('solace-pitch')}catch(e){}
 const send=m=>{try{bc&&bc.postMessage(m)}catch(e){}};
 const NOTES=[
-"Introduce the group and the company. Solace Athletics is a direct-to-consumer athleisure brand. Today we walk from the data to one decision: launch an accessories line called Solace Gear.",
-"After four years of fast growth on social media, growth has been flat for 18 months and customer acquisition costs are rising. The CEO gave us four options. Our answer is the fourth one: stay in the middle and stay unisex, and fix the gap customers keep naming.",
-"We ran RoBERTa sentiment analysis on all 1,000 Solace reviews. 591 are negative, 387 positive and only 22 neutral. Every complaint is 1 to 3 stars and every praise review is 4 or 5 stars. The praise is about quality, comfort and fit, so the product itself is not the problem.",
-"We tried 3, 4 and 5 topics in LDA. Four topics gave the clearest split: limited sizes, plain designs with missing accessories, quality and value, and function and service. Then we counted how many reviews mention each theme. The biggest one is missing accessories at 28 percent, then plain designs at 27 percent, then limited sizes at 17 percent. Sizing is the smallest theme but has the lowest rating. When we gave the reviews to an LLM, it found the same four themes.",
-"Missing accessories is the biggest complaint, but it is also the mildest one. Many of these reviewers still call themselves fans. They trust the apparel and want to buy more from Solace. Gym bags, backpacks and totes come up most often, then water bottles, recovery slides, yoga mats and resistance bands. So this is a chance to expand the line, not a sign that customers are unhappy.",
-"We had an LLM score all 1,800 reviews on price and on style, from 1 to 10, then averaged by brand. Solace sits in the middle on price at 5.0 but scores 2.3 on style, the lowest of all five brands, even below Old Navy. The empty space is affordable plus bold style, price around 2 to 5 and style 7 to 9. Gymshark is the closest brand but costs more. Solace doesn't need to change price, it needs to move up on style. That matches the plain-designs pain point from Step 1.",
-"We clustered 2,500 customers using website visits in the last 90 days and orders in the last 12 months. Those two variables separate interest from purchasing. K equals 3 gave three clear groups. Returning Customers are the best customers, View to Buy is the large middle group, and Window Shoppers visit the site a lot but almost never buy.",
-"Two segments matter most for this plan. Window Shoppers visit the site 34 times in 90 days but order about once. They are interested but not buying, and they are the youngest group, about 26. A cheaper accessory is an easy first purchase for them. Returning Customers already spend about 1,340 dollars a year, so gear adds to their basket. On the CEO's gender question, every segment is 51 to 54 percent female, so the data gives no reason to lean into one gender.",
-"We chose Option B, a new product line outside of apparel. Step 1 says it is the most common complaint. Step 2 says Solace has the plainest style of five brands, and bold-print gear moves us toward the empty gap. Step 3 says we have a large group of engaged visitors who aren't buying yet. Moving upmarket would go against the main praise, which is good value. Moving downmarket would cut margins further while acquisition costs are rising. Leaning into one gender ignores a customer base that is evenly split.",
-"This is Solace Gear: a gym bag, backpack, tote, water bottle, recovery slides, resistance bands and an exercise mat. They come in the same bold prints customers asked for, so the line also answers the plain-design complaint. Click a chip to show how many reviews asked for each item. The target is our Returning Customers and Window Shoppers, who already visit our site regularly.",
-"Our key message is that Solace listens: the products customers asked for now exist. We chose a rational appeal because the ad answers specific complaints. The execution style is straight-sell: we just show the new products. The platform is TikTok, because it reaches young, active people and niche gym communities. We had an LLM write the copy: the headline is 'You asked for gear. We built it.' and the tagline is 'Move. Perform. Belong.'",
-"Play the 15-second spot (press M for sound). It opens with the customer's own complaint turned into a promise, shows the backpack, then matches each shirt print to a gear item to show the gear matches the clothes. It ends on the full line and a shop button. Press 1 to 5 to jump to a beat.",
-"Here is our one-sentence answer for the CEO. The deciding finding for us was customer age: the youngest, most engaged visitors are the ones not buying yet, and that pointed us to TikTok. The biggest risk is that the gear line takes money and attention away from fixing sizes and prints. We would watch accessory sales per order and the purchase rate of Window Shoppers in the first 90 days.",
-"Thank the audience and take questions."];
+"Hi, we're Group 1. In seven minutes we'll walk from Solace's data to one decision: launch an accessories line called Solace Gear.",
+"Solace grew fast on social media, but sales have been flat for 18 months while acquisition costs climb. The CEO asked: move upmarket, move downmarket, lean into one gender, or stay in the middle and fix something else. Our answer is the last one. Press → to reveal it.",
+"We ran RoBERTa on all 1,000 Solace reviews: 591 negative, 387 positive, 22 neutral. The praise is about quality, comfort and fit, so the clothes aren't the problem. LDA with four topics gave the clearest themes, and three complaints explain the negativity: no accessories at 28.3 percent, plain designs at 27.4, and limited sizes at 16.8. Sizing is the smallest but the angriest. An LLM found the same themes on its own. Press → to reveal each one.",
+"Step 2. An LLM scored all 1,800 reviews on price and style from 1 to 10, and we averaged by brand. Solace is mid-priced at 5.0 but scores 2.3 on style, the lowest of five brands. The empty spot on the map is affordable and bold: price 2 to 5, style 7 to 9. Gymshark is closest but pricier. So Solace doesn't need a new price, it needs more style, which matches the plain-designs complaint.",
+"Step 3. We clustered 2,500 customers on site visits and orders, and K equals 3 gave clean groups. Two matter for us. Window Shoppers visit 34 times in 90 days but order about once a year, and they're the youngest, around 26. Returning Customers order 19.5 times and spend about 1,340 dollars a year. Every segment is 51 to 54 percent female, so there's no case for one gender.",
+"So we chose Option B: a new product line outside apparel. Each step points here. Step 1: accessories are the top complaint. Step 2: we have the plainest style, and bold prints move us toward the gap. Step 3: Window Shoppers need an easy first purchase. We rejected upmarket because customers praise value, downmarket because margins are tight, and one gender because every segment is split.",
+"This is Solace Gear: gym bag, backpack, tote, bottle, recovery slides, bands and a mat, all in bold prints. The bars show how often reviews asked for each item, bags most of all. It fixes the top complaint and the plain-design complaint at once, and it's aimed at Returning Customers and Window Shoppers.",
+"Our message is simple: Solace listened. We use a rational appeal and a straight-sell style, because the ad just shows the fix for what customers named. TikTok is the platform because it reaches young, active people and gym communities. An LLM wrote the copy: 'You asked for gear. We built it.' with the tagline 'Move. Perform. Belong.'",
+"Here's the 15-second TikTok spot. Press M for sound. It turns the customer's complaint into a promise, shows the gear, and matches each print to the clothes.",
+"Our recommendation: stay in the middle, stay unisex, and launch Solace Gear on TikTok. The most decisive finding was age: the youngest segment visits most and buys least, so we meet them on TikTok. The biggest risk is that gear pulls focus from fixing sizes and prints, so we'd track accessory sales per order and Window Shopper first purchases for 90 days.",
+"Thank you. We're happy to take questions."];
+const AIM=[15,35,60,50,50,50,40,40,25,40,5];
 const allSlides=[...document.querySelectorAll('.slide')];
 const TITLES=allSlides.map(s=>(s.querySelector('h2,h1')||{textContent:''}).textContent.replace(/\s+/g,' ').trim());
 const STEPS=allSlides.map(s=>(s.querySelector('.step')||{textContent:s.getAttribute('aria-label')}).textContent.trim());
-const LIMIT=15*60e3;
+const LIMIT=7*60e3;
 const getT0=()=>{try{return +localStorage.getItem('solace-t0')||0}catch(e){return 0}};
 const setT0=v=>{try{localStorage.setItem('solace-t0',v)}catch(e){}};
 const freshT0=()=>{const t=getT0();if(!t||Date.now()-t>3*3600e3)setT0(Date.now())};
-const clock=el=>{const t=getT0(),ms=t?Date.now()-t:0,s=Math.floor(ms/1000);el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;el.classList.toggle('warn',ms>=LIMIT-2*60e3&&ms<LIMIT);el.classList.toggle('over',ms>=LIMIT)};
+const clock=el=>{const t=getT0(),ms=t?Date.now()-t:0,s=Math.floor(ms/1000);el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;el.classList.toggle('warn',ms>=LIMIT-60e3&&ms<LIMIT);el.classList.toggle('over',ms>=LIMIT)};
 if(PRES){
  document.body.classList.add('pres');document.title='Speaker notes · Solace Gear Pitch';$('deck').remove();
- let at=0;const show=n=>{at=n;$('pvStep').textContent=`Slide ${n+1} / ${TITLES.length} · ${STEPS[n]}`;$('pvTitle').textContent=TITLES[n];$('pvNotes').textContent=NOTES[n]||'';$('pvNext').innerHTML=n+1<TITLES.length?`Next: <b></b>`:'Last slide';if(n+1<TITLES.length)$('pvNext').querySelector('b').textContent=TITLES[n+1]};
+ let at=0;const show=n=>{at=n;const mm=v=>`${Math.floor(v/60)}:${String(v%60).padStart(2,'0')}`,by=AIM.slice(0,n+1).reduce((a,b)=>a+b,0);$('pvStep').textContent=`Slide ${n+1} / ${TITLES.length} · ${STEPS[n]} · aim ${mm(AIM[n]||0)}, done by ${mm(by)}`;$('pvTitle').textContent=TITLES[n];$('pvNotes').textContent=NOTES[n]||'';$('pvNext').innerHTML=n+1<TITLES.length?`Next: <b></b>`:'Last slide';if(n+1<TITLES.length)$('pvNext').querySelector('b').textContent=TITLES[n+1]};
  show(Math.max(0,Math.min(TITLES.length-1,(parseInt(location.hash.slice(1))||1)-1)));
  if(bc)bc.onmessage=e=>{if(e.data&&typeof e.data.i=='number')show(e.data.i)};
  send({cmd:'hello'});freshT0();clock($('pvClock'));setInterval(()=>clock($('pvClock')),500);
@@ -383,37 +372,27 @@ if(PRES){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const blk=(h,p,cls='',i=0)=>`<div class="blk pop press ${cls}" style="--i:${i}">${h}${p?`<p class="small" style="margin-top:6px">${p}</p>`:''}</div>`;
 
-$('opts').innerHTML=[["Move upmarket","Defend margins against Lululemon and Vuori"],["Move downmarket","Chase volume against Old Navy Active"],["Lean into one gender","Drop the unisex position"],["Stay in the middle and fix something else","Our answer: give customers the gear they keep asking for"]]
+$('opts').innerHTML=[["Move upmarket","Defend margins vs. Lululemon and Vuori"],["Move downmarket","Chase volume vs. Old Navy Active"],["Lean into one gender","Drop the unisex position"],["Stay in the middle, fix the real gap","Give customers the gear they keep asking for"]]
  .map(([h,p],i)=>`<div class="blk pop press opt ${i==3?'blue':''}" style="--i:${i}"><h3>${h}</h3><p class="small" style="${i==3?'color:#fff':''}">${p}</p></div>`).join('');
 
 const bars=(el,rows,max)=>el.innerHTML=rows.map(([l,v,c])=>`<div class="bar"><span>${l}</span><div class="tr"><div class="f" data-w="${v/max*100}" style="background:${c}"></div></div><span class="v" data-count="${v}">0</span></div>`).join('');
 bars($('sent'),[["Negative",591,"var(--org)"],["Positive",387,"var(--blue)"],["Neutral",22,"var(--mute)"]],600);
 bars($('acc'),[["Bags & totes",134,"var(--blue)"],["Bottles",65,"var(--blue)"],["Slides",47,"var(--blue)"],["Yoga mats",39,"var(--blue)"],["Bands",15,"var(--blue)"]],140);
 
-$('pains').innerHTML=[["28.3","No accessories","No gym bag, mat, bottle, slides or bands","98.9% negative · 1.93★"],["27.4","Plain designs","Only solid black, gray and navy, with no prints","92.7% negative · 1.81★"],["16.8","Limited sizes","Sizes stop before 2X/3X. Extended sizes only in limited drops","95.8% negative · 1.54★"]]
- .map(([n,h,p,s],i)=>`<div class="blk pop press" style="--i:${i}"><span class="big" style="color:var(--org)" data-count="${n}" data-dec="1" data-suf="%">0</span><p class="small">of reviews</p><h3 style="margin-top:2vh">${h}</h3><p class="small" style="margin-top:6px">${p}</p><p style="margin-top:2vh;font-weight:800">${s}</p></div>`).join('');
+$('pains').innerHTML=[["28.3","No accessories","No bag, bottle, mat or slides","1.93"],["27.4","Plain designs","Only black, gray and navy","1.81"],["16.8","Limited sizes","Stops before 2X and 3X","1.54"]]
+ .map(([n,h,p,r],i)=>`<div class="blk pop press prow" style="--i:${i}"><span class="big" style="color:var(--org)" data-count="${n}" data-dec="1" data-suf="%">0</span><div><h3>${h}</h3><p class="small">${p}</p></div><span class="rate">${r}★</span></div>`).join('');
 
-$('pos').innerHTML=[["Axes","Price vs. style, 1,800 reviews scored"],["Solace","(5.0, 2.3): lowest style of all five"],["The gap","Affordable + bold. Empty; Gymshark (5.8, 9.0) is closest"],["Ties to Step 1","Plain designs (27.4%). Move up on style, not price"]].map(([h,p],i)=>blk(`<span class="step">${h}</span>`,p,'',i+1)).join('');
+$('pos').innerHTML=[["Solace","var(--blue)","(5.0, 2.3)","Mid price, lowest style score"],["The gap","var(--org)","Price 2–5, style 7–9","Affordable and bold. No brand is there."],["Our move","var(--grn)","Up on style","Not a price change"]]
+ .map(([h,c,b,p],i)=>`<div class="blk pop press" style="--i:${i+1}"><span class="step" style="color:${c}">${h}</span><p class="mid">${b}</p><p class="small">${p}</p></div>`).join('');
 
-$('segs').innerHTML=[["Returning Customers","var(--grn)",336,"19.5 orders · $1,340 spend · 26 visits · age 30"],["View to Buy","var(--org)",1807,"4.5 orders · $265 spend · 11 visits · age 30"],["Window Shoppers","var(--blue)",357,"1.2 orders · $72 spend · 34 visits · age 26"]]
- .map(([h,c,n,p],i)=>`<div class="blk pop press" style="--i:${i+1}"><div class="seg"><span class="dot" style="background:${c}"></span><h3>${h}</h3><span class="n" style="color:${c}" data-count="${n}">0</span></div><p class="small" style="margin-top:8px">${p}</p></div>`).join('');
+$('segs').innerHTML=[["Window Shoppers","var(--blue)",357,"34 visits in 90 days → 1.2 orders a year · age 26",1],["Returning Customers","var(--grn)",336,"19.5 orders · $1,340 a year",1],["View to Buy","var(--org)",1807,"4.5 orders · $265 a year",0]]
+ .map(([h,c,n,p,f],i)=>`<div class="blk pop press ${f?'focus':'dim'}" style="--i:${i+1}"><div class="seg"><span class="dot" style="background:${c}"></span><h3>${h}${f?'<span class="tag">FOCUS</span>':''}</h3><span class="n" style="color:${c}" data-count="${n}">0</span></div><p class="small" style="margin-top:6px">${p}</p></div>`).join('');
 
-$('focus').innerHTML=[["Window Shoppers","var(--blue)","34 → 1.2","visits vs. orders","Interested but not buying. The youngest group (average 26), so they're the easiest to reach on TikTok. A lower-priced accessory is an easy first purchase."],["Returning Customers","var(--grn)","$1,340","average yearly spend","Our most loyal buyers, at 19.5 orders a year. Gear that matches what they already wear adds to every order."],["Gender","var(--pur)","51–54%","female in every segment","No segment leans one way. Picking one gender would mean dropping half of every group, so we stay unisex."]]
- .map(([h,c,b,l,p],i)=>`<div class="blk pop press" style="--i:${i}"><span class="step" style="color:${c}">${h}</span><div class="big">${b}</div><p class="small">${l}</p><p style="margin-top:2vh">${p}</p></div>`).join('');
+$('ev').innerHTML=[["Step 1","28.3%","of reviews ask for accessories"],["Step 2","2.3 / 10","style score, lowest of five brands"],["Step 3","34 → 1.2","Window Shopper visits vs. orders"]]
+ .map(([h,b,p],i)=>`<div class="blk pop press" style="--i:${i+1}"><span class="step">${h}</span><div class="big" style="font-size:max(30px,min(4.2vw,7.6vh))">${b}</div><p class="small" style="margin-top:6px">${p}</p></div>`).join('');
 
-$('ev').innerHTML=[["Step 1","28.3% of reviews ask for accessories. It's the number one complaint, and these reviewers still trust the brand."],["Step 2","Solace scores 2.3 on style, the lowest of five brands. Bold-print gear moves us toward the empty affordable + bold gap."],["Step 3","357 Window Shoppers visit 34 times but order about once. Gear gives them an easy first purchase."]]
- .map(([h,p],i)=>blk(`<span class="step">${h}</span>`,p,'',i+1)).join('');
-$('alt').innerHTML=[["Not upmarket","Praise is about value for the price"],["Not downmarket","Cuts margins while acquisition costs rise"],["Not one gender","Every segment is about 50/50"]]
- .map(([h,p],i)=>blk(`<h3>${h}</h3>`,p,'',i+4)).join('');
-
-const LINE=[["Go Gym Bag",134,"bags, backpacks and totes"],["Backpack",134,"bags, backpacks and totes"],["Tote",134,"bags, backpacks and totes"],["Water Bottle",65,"water bottles"],["Recovery Slides",47,"recovery slides"],["Exercise Bands",15,"resistance bands"],["Exercise Mat",39,"yoga mats"]];
-$('line').innerHTML=LINE.map(([t],i)=>`<button class="chip" data-i="${i}">${esc(t)}</button>`).join('');
-$('line').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const[t,n,w]=LINE[c.dataset.i];
- $('line').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==c));$('chipinfo').textContent=`${t}: ${n} review mentions of ${w}`;
- c.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-4deg)'},{transform:'scale(1)'}],{duration:350,easing:'cubic-bezier(.3,1.6,.5,1)'})});
-
-$('adk').innerHTML=[["Key message","You told us what was missing. Now Solace has gear for the whole workout."],["Appeal","Rational: it shows the products that fix the gaps customers named."],["Execution","Straight-sell: the full new line, front and center."],["Platform","TikTok: young, active users and niche gym communities."],["LLM ad copy","Headline: “You asked for gear. We built it.” Tagline: “Move. Perform. Belong.”"]]
- .map(([h,p],i)=>blk(`<span class="step">${h}</span>`,p,'',i+1)).join('');
+$('adk').innerHTML=[["Appeal","Rational","Shows the fix for what customers named"],["Execution","Straight-sell","The full new line, front and center"],["Platform","TikTok","Young, active users and gym communities"],["Message","Solace listens","The gear you asked for now exists"],["LLM-written copy","“You asked for gear. We built it.”","Tagline: Move. Perform. Belong."]]
+ .map(([h,b,p],i)=>`<div class="blk pop press" style="--i:${i+1}"><span class="step">${h}</span><p class="mid" style="margin-bottom:0">${b}</p>${i==4?`<p class="small" style="margin-top:4px">${p}</p>`:''}</div>`).join('');
 
 document.querySelectorAll('.slide').forEach(s=>{let k=0;s.querySelectorAll('.rise').forEach(el=>{if(!el.style.getPropertyValue('--i'))el.style.setProperty('--i',k);k++;el.style.animationDelay=`calc(var(--i)*90ms)`})});
 
@@ -423,10 +402,8 @@ const flips=(el,backs)=>[...el.children].forEach((c,i)=>{if(!backs[i])return;c.c
 const flip=c=>{c._on=!c._on;const want=c._on;const go=()=>{c.classList.toggle('on',want);c.setAttribute('aria-pressed',want)};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){go();return}
  c.animate([{transform:'perspective(800px) rotateY(0)'},{transform:'perspective(800px) rotateY(90deg)'}],{duration:160,easing:'ease-in'}).onfinish=()=>{go();c.animate([{transform:'perspective(800px) rotateY(-90deg)'},{transform:'perspective(800px) rotateY(8deg)'},{transform:'perspective(800px) rotateY(0)'}],{duration:380,easing:'cubic-bezier(.3,1.5,.5,1)'})}};
-flips($('opts'),[["Rejected","Customers praise value for the price. Going premium puts us head to head with Lululemon and Vuori."],["Rejected","Cutting prices squeezes margins further while acquisition costs keep climbing."],["Rejected","Every segment is 51–54% female. Picking one gender would drop half of every group."],["Chosen","28.3% of reviews ask for accessories Solace doesn't make yet. That's the gap to fix."]]);
+flips($('opts'),[["Rejected","Customers praise value for the price. Going premium puts us head to head with Lululemon and Vuori."],["Rejected","Cutting prices squeezes margins while acquisition costs keep climbing."],["Rejected","Every segment is 51–54% female. Picking one gender would drop half of every group."],["Chosen","28.3% of reviews ask for accessories Solace doesn't make yet. That's the gap to fix."]]);
 flips($('pains'),[["A real review","“It's annoying that there's no gym accessories line at all, no bag, no bottle, no mat, nothing.”"],["A real review","“Everything in my closet from Solace is plain black or navy, frustratingly no prints or patterns at all.”"],["A real review","“Annoyed their size range doesn't go up to 2X or 3X, plus sizes just aren't available right now.”"]]);
-flips($('focus'),[["Our move","TikTok ads that send them straight to the gear page, with an easy first buy like a bottle or bands."],["Our move","Show matching gear at checkout, like the printed duffel that goes with their joggers."],["Our move","Keep Solace unisex. Bags, bottles and bands work for everyone."]]);
-flips($('alt'),[["Why not","Our 4.06★ praise reviews are about quality for the price. Raising prices risks the thing customers like most."],["Why not","Margins are already tightening. Cheaper prices plus rising acquisition costs is a squeeze."],["Why not","51–54% female in every segment. There's no one-gender segment to chase."]]);
 document.addEventListener('click',e=>{const c=e.target.closest('.flip');if(c)flip(c)});
 const BEATS=[[0,3,"“You asked for gear. We built it.”"],[3,6,"“Pack it.” The printed backpack"],[6,10,"“Same prints. Same quality.” Each shirt matched to its gear"],[10,13,"“The full gear line”"],[13,15,"“New: Solace Gear.” Shop the gear"]];
 $('beats').innerHTML=BEATS.map(([a,b,t],i)=>`<button class="blk beat pop" style="--i:${i+1}" data-t="${a}"><span class="t">${a}–${b}s</span><span>${t}</span></button>`).join('');
@@ -437,7 +414,7 @@ const pp=()=>{tv.paused?tv.play().catch(()=>{}):tv.pause()};
 tv.addEventListener('play',()=>$('pp').textContent='⏸ Pause');tv.addEventListener('pause',()=>$('pp').textContent='▶ Play');
 $('pp').onclick=pp;$('vph').onclick=pp;$('rw').onclick=()=>{tv.currentTime=0;tv.play().catch(()=>{})};
 $('snd').onclick=()=>{tv.muted=!tv.muted;$('snd').textContent=tv.muted?'🔊 Sound on':'🔇 Sound off';if(!tv.muted)tv.play().catch(()=>{})};
-[...$('pains').children,...$('segs').children,$('ev'),$('alt'),$('opts').lastElementChild,...document.querySelector('[aria-label=Recommendation] .grid.g2').children].forEach(el=>el.classList.add('bld'));
+[$('opts').lastElementChild,...$('pains').children,...$('ev').children,$('alt'),...$('rec').children].forEach(el=>el.classList.add('bld'));
 document.querySelectorAll('.cube').forEach(b=>{let sx,sy,dx=0,dy=0,lx,ly,vx=0,vy=0;
  b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);b.classList.add('drag');sx=e.clientX-dx;sy=e.clientY-dy;lx=e.clientX;ly=e.clientY;b.getAnimations().forEach(a=>a.cancel())});
  b.addEventListener('pointermove',e=>{if(!b.classList.contains('drag'))return;dx=e.clientX-sx;dy=e.clientY-sy;vx=e.clientX-lx;vy=e.clientY-ly;lx=e.clientX;ly=e.clientY;b.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/4}deg) scale(1.15)`});
@@ -456,7 +433,7 @@ const fire=(root,all)=>{const q=sel=>[...(root.matches&&root.matches(sel)?[root]
  q('.pop,.rise').forEach(anim);q('[data-count]').forEach(count);q('.f').forEach(f=>f.style.width=f.dataset.w+'%')};
 let back=false;
 const reveal=b=>{b.classList.add('shown');fire(b,true);nudge()};
-const play=s=>{s.querySelectorAll('.bld').forEach(b=>b.classList.toggle('shown',back));if(back)s.querySelectorAll('.flip').forEach(c=>{c._on=true;c.classList.add('on')});fire(s,false);nudge();
+const play=s=>{s.querySelectorAll('.bld').forEach(b=>b.classList.toggle('shown',back));fire(s,false);nudge();
  s.querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
  if(s.dataset.fx=='burst'&&!reduce){const cols=['#2f6bff','#ff5a1f','#8b5cf6','#2bb673','#f4f5f7'];
   for(let k=0;k<40;k++){const b=document.createElement('i'),z=10+Math.random()*22;
@@ -467,16 +444,17 @@ const reset=s=>{s.querySelectorAll('video').forEach(v=>{v.pause();v.muted=true})
  s.querySelectorAll('[data-count]').forEach(el=>{delete el.dataset.run;el.textContent='0'});s.querySelectorAll('.f').forEach(f=>f.style.width='0')};
 
 const deck=$('deck'),slides=[...document.querySelectorAll('.slide')];let cur=0,goal=null;
+['keydown','pointerdown'].forEach(t=>addEventListener(t,()=>document.querySelector('.brand').classList.add('gone'),{once:true}));
 const nudge=()=>$('next').classList.toggle('more',!!slides[cur]&&!!pending(slides[cur]));
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));back=i<cur;goal=cur=i;deck.scrollTo({left:i*deck.clientWidth,behavior:reduce?'auto':'smooth'})};
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const i=slides.indexOf(e.target);
- if(e.isIntersecting){if(goal===null||goal===i){cur=i;goal=null}$('ct').textContent=`${i+1} / ${slides.length}`;$('prog').style.width=`${(i+1)/slides.length*100}%`;play(e.target);
+ if(e.isIntersecting){if(goal===null||goal===i){cur=i;goal=null}$('ct').textContent=`${i+1} / ${slides.length}`;$('prog').style.width=`${(i+1)/slides.length*100}%`;{const k=e.target.dataset.sec;[...$('rail').children].forEach((r,j)=>{r.classList.toggle('on',k!=null&&j==+k);r.classList.toggle('past',k!=null&&j<+k)})}play(e.target);
    if(goal===null){send({i:cur});try{history.replaceState(null,'','#'+(cur+1))}catch(x){}}}
  else reset(e.target)}),{root:deck,threshold:.6});
 slides.forEach(s=>seen.observe(s));
 
-const pending=sl=>{for(const el of sl.querySelectorAll('.bld,.flip')){if(el.classList.contains('bld')&&!el.classList.contains('shown'))return el;if(el.classList.contains('flip')&&!hid(el)&&!el._on)return el}return null};
-const next=()=>{const el=pending(slides[cur]);if(!el)return go(cur+1);el.classList.contains('bld')&&!el.classList.contains('shown')?reveal(el):(flip(el),nudge())};
+const pending=sl=>sl.querySelector('.bld:not(.shown)');
+const next=()=>{const el=pending(slides[cur]);if(!el)return go(cur+1);reveal(el)};
 $('next').onclick=next;$('play').onclick=()=>go(slides.findIndex(x=>x.contains(tv)));$('prev').onclick=()=>go(cur-1);
 const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 $('fs').onclick=fs;
