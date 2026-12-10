@@ -324,7 +324,7 @@ $('line').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)r
  $('line').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==c));$('chipinfo').textContent=`${t}: ${n} review mentions of ${w}`;
  c.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-4deg)'},{transform:'scale(1)'}],{duration:350,easing:'cubic-bezier(.3,1.6,.5,1)'})});
 
-$('adk').innerHTML=[["Key message","You told us what was missing. Now Solace has gear for the whole workout."],["Appeal","Rational: it shows the products that fix the gaps customers named."],["Execution","Straight-sell: the full new line, front and center."],["Platform","TikTok: young, active users and niche gym communities."]]
+$('adk').innerHTML=[["Key message","You told us what was missing. Now Solace has gear for the whole workout."],["Appeal","Rational: it shows the products that fix the gaps customers named."],["Execution","Straight-sell: the full new line, front and center."],["Platform","TikTok: young, active users and niche gym communities."],["LLM ad copy","“You asked for gear. We built it.” Move. Perform. Belong. Bags, bottles, slides, bands and mats in bold Solace prints, made to match the joggers you already love."]]
  .map(([h,p],i)=>blk(`<span class="step">${h}</span>`,p,'',i+1)).join('');
 
 document.querySelectorAll('.slide').forEach(s=>{let k=0;s.querySelectorAll('.rise').forEach(el=>{if(!el.style.getPropertyValue('--i'))el.style.setProperty('--i',k);k++;el.style.animationDelay=`calc(var(--i)*90ms)`})});
